@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suggestions</title>
+<style>
+  :root{
+    --bg-outer:#171c26;
+    --bg-panel:#353f52;
+    --ink:#ffffff;
+    --ink-dim:rgba(255,255,255,.72);
+    --hair:rgba(255,255,255,.28);
+    --blue:#4d8bf5;
+    --purple:#6d2ef2;
+    --coral:#f4574d;
+    --cream:#f4efe6;
+    --lightcard:#eef2f8;
+    --indigo:#4a45e0;
+    --dark-ink:#1c2333;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--bg-outer);
+    font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;
+    color:var(--ink);
+    padding:14px;
+    line-height:1.45;
+  }
+  .panel{
+    background:var(--bg-panel);
+    border-radius:10px;
+    max-width:1060px;
+    margin:0 auto;
+    padding:clamp(24px,4vw,56px);
+  }
+  /* HERO */
+  h1{
+    font-size:clamp(38px,12vw,150px);
+    font-weight:500;
+    letter-spacing:-.035em;
+    line-height:.95;
+    margin:10px 0 38px;
+  }
+  .meta{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:clamp(24px,6vw,80px);
+    margin-bottom:clamp(40px,7vw,72px);
+  }
+  .meta ul{list-style:none;}
+  .meta li{
+    border-bottom:1px solid var(--hair);
+    padding:9px 2px;
+    font-size:13px;
+    letter-spacing:.01em;
+    color:var(--ink);
+    display:flex;justify-content:space-between;gap:12px;
+  }
+  .meta li span.dim{color:var(--ink-dim);}
+  /* INTRO */
+  .intro{
+    display:grid;
+    grid-template-columns:1.05fr 1fr;
+    gap:22px;
+    align-items:start;
+    margin-bottom:22px;
+  }
+  .intro h2{
+    font-size:clamp(24px,3.4vw,34px);
+    font-weight:500;
+    letter-spacing:-.01em;
+    line-height:1.22;
+    padding-right:8px;
+  }
+  /* CARDS */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .card{
+    border-radius:var(--radius);
+    padding:clamp(22px,3vw,34px);
+    min-height:230px;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:14px;
+  }
+  .card .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border-radius:999px;
+    width:max-content;
+  }
+  .card h3{
+    font-size:clamp(22px,2.8vw,30px);
+    font-weight:600;
+    letter-spacing:-.015em;
+    line-height:1.15;
+  }
+  .card p{font-size:15.5px;line-height:1.6;}
+  .card .num{
+    font-size:13px;font-weight:600;letter-spacing:.12em;opacity:.65;
+  }
+  .full{grid-column:1 / -1;}
+  /* color schemes */
+  .c-blue{background:var(--blue);color:#fff;}
+  .c-blue .tag{background:rgba(255,255,255,.18);color:#fff;}
+  .c-cream{background:var(--cream);color:var(--dark-ink);}
+  .c-cream .tag{background:rgba(28,35,51,.08);color:var(--dark-ink);}
+  .c-light{background:var(--lightcard);color:var(--dark-ink);}
+  .c-light .tag{background:rgba(28,35,51,.08);color:var(--dark-ink);}
+  .c-purple{background:var(--purple);color:#fff;}
+  .c-purple .tag{background:rgba(255,255,255,.16);color:#fff;}
+  .c-coral{background:var(--coral);color:#fff;}
+  .c-coral .tag{background:rgba(255,255,255,.18);color:#fff;}
+  .c-indigo{background:var(--indigo);color:#fff;}
+  .c-indigo .tag{background:rgba(255,255,255,.16);color:#fff;}
+  /* quote card */
+  .quote h3{
+    font-size:clamp(24px,3.2vw,32px);
+    font-weight:500;line-height:1.25;letter-spacing:-.01em;
+  }
+  /* part 3 hero card */
+  .part3-hero{min-height:300px;justify-content:center;text-align:left;gap:18px;}
+  .part3-hero h3{font-size:clamp(30px,4.6vw,46px);font-weight:600;max-width:17ch;}
+  .part3-hero p{font-size:16px;opacity:.9;}
+  /* closing card */
+  .closing{min-height:180px;justify-content:center;}
+  .closing h3{font-size:clamp(22px,3vw,30px);font-weight:500;line-height:1.3;max-width:34ch;}
+  footer{
+    margin-top:26px;
+    display:flex;justify-content:space-between;
+    font-size:12px;color:var(--ink-dim);
+    padding:4px 2px;
+  }
+  @media (max-width:720px){
+    .grid,.intro,.meta{grid-template-columns:1fr;}
+    .card{min-height:0;}
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+
+  <h1>Suggestions</h1>
+
+  <div class="meta">
+    <ul>
+      <li><span>Business Development</span></li>
+      <li><span>Discovery Call &mdash; Q2</span></li>
+      <li><span>Pixcell Assignment</span></li>
+    </ul>
+    <ul>
+      <li><span>Part 2</span><span class="dim">Lead with / leave out</span></li>
+      <li><span>Part 3</span><span class="dim">With more time</span></li>
+      <li><span>The setting</span><span class="dim">20 minutes &middot; one shot</span></li>
+    </ul>
+  </div>
+
+  <div class="intro">
+    <h2>What I&rsquo;d lead with, what I&rsquo;d hold back &mdash; and the one thing I&rsquo;d build before the call even starts.</h2>
+    <div></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- PART 2 -->
+    <div class="card c-blue">
+      <span class="tag">What I&rsquo;d lead with</span>
+      <h3>Proof he can check without trusting me.</h3>
+      <p>watchTowr &mdash; a security company, same world as him &mdash; runs 100% of their renewals through a HubSpot setup Pixcell built, and that case study is public on our site. He can go read it after the call.</p>
+    </div>
+
+    <div class="card c-cream quote">
+      <span class="tag">The principle</span>
+      <h3>&ldquo;Someone who&rsquo;s been burned doesn&rsquo;t need a better pitch &mdash; they need something they can verify on their own.&rdquo;</h3>
+    </div>
+
+    <div class="card c-light full">
+      <span class="tag">What I&rsquo;d leave out</span>
+      <h3>Everything else we could sell him.</h3>
+      <p>The full menu &mdash; AI, attribution, marketing ops &mdash; stays in my pocket. Odds are the last consultancy had an answer for everything, and that&rsquo;s exactly what burned him. First conversation is one problem: the one he booked the call about. Everything else has to earn its way in later.</p>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="card c-purple full part3-hero">
+      <span class="tag">Part 3 &mdash; small improvements with more time</span>
+      <h3>Build the one&#8209;page scope template before the call even happens.</h3>
+      <p>One improvement, three jobs.</p>
+    </div>
+
+    <div class="card c-coral">
+      <span class="num">01</span>
+      <h3>The unbreakable promise</h3>
+      <p>It makes the Thursday promise unbreakable &mdash; twenty minutes of filling in blanks instead of an evening of writing.</p>
+    </div>
+
+    <div class="card c-blue">
+      <span class="num">02</span>
+      <h3>Honest discovery</h3>
+      <p>It keeps my discovery honest &mdash; if his answer has nowhere to land on that page, I asked the question for my pitch, not for him.</p>
+    </div>
+
+    <div class="card c-cream full">
+      <span class="num">03</span>
+      <h3>Written to be forwarded</h3>
+      <p>It&rsquo;s written for the person who <em>wasn&rsquo;t</em> on the call &mdash; Fikrie doesn&rsquo;t sign, Fikrie forwards. If whoever owns the budget can&rsquo;t understand that page in sixty seconds, it fails.</p>
+    </div>
+
+    <div class="card c-indigo full closing">
+      <h3>So: one page, his words quoted back, a line on what we deliberately won&rsquo;t touch, and no jargon anywhere.</h3>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>Pixcell &mdash; Q2 deliverable</span>
+    <span>2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
